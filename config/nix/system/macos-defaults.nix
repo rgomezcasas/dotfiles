@@ -62,7 +62,7 @@
     mru-spaces = false;
     orientation = "left";
     persistent-apps = [
-      "/System/Volumes/Data/Applications/Arc.app"
+      "/Applications/Ardia.app"
     ];
     persistent-others = null;
     show-process-indicators = true;
