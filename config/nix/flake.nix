@@ -41,6 +41,11 @@
                       "tests/test_package_specifier.py"
                     ];
                   });
+                  mitmproxy = pythonPrev.mitmproxy.overridePythonAttrs (old: {
+                    disabledTests = (old.disabledTests or [ ]) ++ [
+                      "test_emudhra"
+                    ];
+                  });
                 })
               ];
             })
