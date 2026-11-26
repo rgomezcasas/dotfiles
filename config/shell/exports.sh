@@ -78,6 +78,7 @@ _path_candidates=(
   "$HOME/.cargo/bin"
   "$HOME/Library/pnpm"
   "$HOME/.local/bin"
+  "$HOME/Library/Application Support/Ardia/Programs/cli/current/bin"
   "$HOMEBREW_PREFIX/bin"
   "$HOMEBREW_PREFIX/sbin"
   "/usr/local/bin"
