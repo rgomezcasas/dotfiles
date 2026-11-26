@@ -14,7 +14,6 @@
 
 - **Never** include your session URL in commit messages
 - When you commit, follow this format for the Coauthor (always include it unless I say otherwise): `Co-Authored-By: {tool} - {model.name} {model.version} <{tooling_email}>`
-- Open PRs with `gh pr create --assignee @me` so they're assigned to me
 
 ## Tools
 
