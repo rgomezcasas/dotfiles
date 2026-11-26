@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$DOTLY_PATH/scripts/core/_main.sh"
 
-##? Toggle Ardia's frame around the page between 0 (borderless) and 3 through ~/.config/ardia/config.json
+##? Toggle Ardia's frame around the page between 0 (borderless) and 5 through ~/.config/ardia/config.json
 #?? 2.0.0
 ##?
 ##? Usage:
@@ -13,7 +13,7 @@ docs::parse "$@"
 
 ardia_bin="$HOME/Library/Application Support/Ardia/Programs/cli/current/bin/ardia"
 borderless_frame=0
-default_frame=3
+default_frame=5
 
 current=$("$ardia_bin" config get pageFrame 2>/dev/null || echo "")
 
