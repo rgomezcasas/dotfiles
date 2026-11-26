@@ -8,7 +8,8 @@
     "ENABLE_LSP_TOOL": "1",
     "ENABLE_TOOL_SEARCH": "true",
     "FORCE_AUTOUPDATE_PLUGINS": "true",
-    "MAX_THINKING_TOKENS": "64000"
+    "MAX_THINKING_TOKENS": "64000",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
   "includeGitInstructions": false,
   "permissions": {
