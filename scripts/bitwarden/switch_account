@@ -19,24 +19,11 @@ tell application "System Events"
     set frontWindow to first window of application process frontApp
     set windowPosition to position of frontWindow
     set windowSize to size of frontWindow
-    -- Calcula la posición de la parte superior derecha
-    set x to (item 1 of windowPosition) + (item 1 of windowSize) - 30 -- 30 píxeles hacia adentro
-    set y to (item 2 of windowPosition) + 30 -- 30 píxeles hacia abajo
-    set yOtherAccount to (item 2 of windowPosition) + 80 -- 80 píxeles hacia abajo
 
-    set coordinates to (x as string) & "," & (y as string)
-    set otherAccountCoordinates to (x as string) & "," & (yOtherAccount as string)
+    set accountX to (item 1 of windowPosition) + 20
+    set accountY to (item 2 of windowPosition) + (item 2 of windowSize) - 30
 
-    do shell script "/opt/homebrew/bin/cliclick c:" & coordinates
-
-    do shell script "/opt/homebrew/bin/cliclick c:" & otherAccountCoordinates
-
-    set centerX to (item 1 of windowPosition) + ((item 1 of windowSize) div 2)
-    set centerY to (item 2 of windowPosition) + ((item 2 of windowSize) div 2) + 20
-
-    set centerCoordinates to (centerX as string) & "," & (centerY as string)
-
-    do shell script "/opt/homebrew/bin/cliclick c:" & centerCoordinates
+    do shell script "/opt/homebrew/bin/cliclick c:" & (accountX as string) & "," & (accountY as string) & " w:50 kp:return"
 end tell
 EOF
 
