@@ -1383,6 +1383,21 @@
             "bundle_identifiers" : [ "notion.id" ]
           } ],
           "type" : "basic"
+        }, {
+          "from" : {
+            "key_code" : "q",
+            "modifiers" : {
+              "mandatory" : [ "left_command" ]
+            }
+          },
+          "to" : [ {
+            "shell_command" : "killall Notion"
+          } ],
+          "conditions" : [ {
+            "type" : "frontmost_application_if",
+            "bundle_identifiers" : [ "notion.id" ]
+          } ],
+          "type" : "basic"
         } ]
       }, {
         "description" : "[Search] Shortcuts",

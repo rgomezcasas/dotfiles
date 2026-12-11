@@ -227,7 +227,8 @@
            [:selection-extend :!Sup_arrow]        ; Extend selection
            [:selection-shrink :!Sdown_arrow]      ; Shrink selection
            [:change-current-page :!Cp]            ; Cmd+L -> Cmd+P (search)
-           [:!Co :!Creturn_or_enter]]}            ; Open current page
+           [:!Co :!Creturn_or_enter]              ; Open current page
+           [:!Cq "killall Notion"]]}              ; Fully quit instead of hiding to menu bar
 
   {:des   "[Search] Shortcuts"
    :rules [:Search
