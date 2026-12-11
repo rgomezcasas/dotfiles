@@ -12,7 +12,6 @@
     "pnpm"
   ];
   casks = [
-    "adobe-creative-cloud"
     "antigravity"
     "ardia-browser/tap/ardia@nightly"
     "bettermouse"
