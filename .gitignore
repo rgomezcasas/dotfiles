@@ -17,3 +17,7 @@ config/shell/**/**/**.zwc.old
 !.claude/
 .claude/*
 !.claude/settings.json
+
+# Ardia
+# ----------------------------------
+/config/macos/ardia/plugins
