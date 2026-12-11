@@ -43,6 +43,8 @@ skillLinksIn ".claude/skills"
   ".config/karabiner".source = symlink "${dotfilesPath}/config/macos/karabiner-elements";
   ".config/karabiner.edn".source =
     symlink "${dotfilesPath}/config/macos/karabiner-goku/karabiner.edn";
+  ".config/opencode/opencode.jsonc".source =
+    symlink "${dotfilesPath}/config/editors/opencode/opencode.jsonc";
   ".config/rex".source = symlink "${dotfilesPath}/config/macos/rex";
   ".dotly".source = symlink "${dotfilesPath}/config/macos/.dotly";
   ".local/bin/idea".source =

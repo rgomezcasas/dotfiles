@@ -8,6 +8,7 @@
     "cliclick"
     "cloudflared"
     "go-task"
+    "llama.cpp"
     "node@24"
     "pnpm"
   ];
@@ -41,6 +42,7 @@
     "microsoft-teams"
     "notion"
     "obs"
+    "opencode-desktop"
     "orbstack"
     "quicklook-video"
     "raycast"

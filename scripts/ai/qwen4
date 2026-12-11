@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+source "$DOTLY_PATH/scripts/core/_main.sh"
+
+##? Serve the local Qwen4-35B-A3B model with llama.cpp so OpenCode can use it offline
+#?? 1.0.0
+##?
+##? The server listens on http://127.0.0.1:9931/v1 (OpenAI-compatible).
+##? Override QWEN4_MODEL_DIR or QWEN4_CONTEXT to change the model folder or the context size.
+##?
+##? Usage:
+##?   qwen4
+##?   qwen4 -h | --help
+docs::parse "$@"
+
+model_dir="${QWEN4_MODEL_DIR:-$HOME/Models/qwen4-35b-a3b}"
+model="$model_dir/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+
+exec llama-server \
+	--model "$model" \
+	--alias qwen4-35b-a3b \
+	--ctx-size "${QWEN4_CONTEXT:-32768}" \
+	--parallel 1 \
+	--gpu-layers all \
+	--offline \
+	--host 127.0.0.1 \
+	--port 9931
