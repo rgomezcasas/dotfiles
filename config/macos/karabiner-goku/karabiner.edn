@@ -148,6 +148,7 @@
   {:des   "[Claude] Shortcuts"
    :rules [:Claude
            [:sidebar-primary-toggle :!Cb]                   ; Toggle sidebar
+           [:!C3 :!Cperiod]                                 ; cmd+3 as cmd+.
            [:!C4 :!CSb]                                     ; cmd+4 as cmd+shift+b
            [:!Tm :!CSi]                                     ; ctrl+m as cmd+shift+i
            [:!Te :!CSe]                                     ; ctrl+e as cmd+shift+e
