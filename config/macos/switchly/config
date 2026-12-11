@@ -1,6 +1,6 @@
 theme = macOS
 switcher-delay-ms = 80
-include-apps = com.bitwarden.desktop, pl.maketheweb.cleanshotx
+include-apps = com.bitwarden.desktop, pl.maketheweb.cleanshotx, com.ardia.browser
 layout = vertical
 mouse-selection = false
 window-previews = true
@@ -9,4 +9,4 @@ appearance = dark
 screens = all
 type-to-filter = true
 menu-bar-icon = false
-vertical-max-width = 700
+vertical-max-width = 960
