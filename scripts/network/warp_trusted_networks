@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+source "$DOTLY_PATH/scripts/core/_main.sh"
+
+##? Sync Cloudflare WARP trusted networks (where it auto-disconnects) with the dotfiles
+#?? 1.0.0
+##?
+##? Usage:
+##?   warp_trusted_networks apply
+##?   warp_trusted_networks export
+##?
+##? Actions:
+##?   apply   Set the WARP trusted SSIDs from the dotfiles, disconnect on ethernet and stay connected on other wifis
+##?   export  Save the current WARP trusted SSIDs into the dotfiles
+docs::parse "$@"
+
+ssids_file="$DOTFILES_PATH/config/macos/cloudflare-warp/trusted_ssids"
+
+function current_ssids() {
+	warp-cli --no-paginate trusted ssid list | tail -n +2 | sed 's/^[[:space:]]*//' | grep -v '^$' || true
+}
+
+function apply() {
+	local desired current
+	desired=$(grep -v '^$' "$ssids_file" || true)
+	current=$(current_ssids)
+
+	while IFS= read -r ssid; do
+		[[ -z $ssid ]] && continue
+		grep -Fxq -- "$ssid" <<<"$desired" || warp-cli trusted ssid remove "$ssid" >/dev/null
+	done <<<"$current"
+
+	while IFS= read -r ssid; do
+		[[ -z $ssid ]] && continue
+		grep -Fxq -- "$ssid" <<<"$current" || warp-cli trusted ssid add "$ssid" >/dev/null
+	done <<<"$desired"
+
+	warp-cli trusted ethernet enable >/dev/null
+	warp-cli trusted wifi disable >/dev/null
+
+	warp-cli --no-paginate trusted ssid list
+}
+
+function export_ssids() {
+	current_ssids >"$ssids_file"
+	cat "$ssids_file"
+}
+
+case "${1:-}" in
+"apply")
+	apply
+	;;
+"export")
+	export_ssids
+	;;
+esac
