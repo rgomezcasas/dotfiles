@@ -45,6 +45,7 @@
     "quicklook-video"
     "raycast"
     "slack"
+    "stillcolor"
     "stremio"
     "telegram"
     "visual-studio-code"
