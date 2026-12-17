@@ -50,8 +50,9 @@
   :selection-shrink         {:modi :left_option :key :down_arrow}
   :show-recent-files        {:modi :left_command :key :e}
   :show-recent-projects     {:modi [:left_control :left_option :left_command] :key :o}
-  :sidebar-primary-toggle   {:modi :left_command :key :1}
-  :sidebar-secondary-toggle {:modi :left_command :key :2}
+  :sidebar-left-toggle      {:modi :left_command :key :1}
+  :sidebar-bottom-toggle    {:modi :left_command :key :2}
+  :sidebar-right-toggle     {:modi :left_command :key :3}
   :switch-account           {:modi :left_command :key :caps_lock}
   :switch-account-esc       {:modi :left_command :key :escape}
   :zoom-in                  {:modi :left_command :key :equal_sign}
@@ -119,7 +120,7 @@
 
   {:des   "[Arc] Shortcuts"
    :rules [:Arc
-           [:sidebar-primary-toggle :!Cs]        ; Toggle sidebar
+           [:sidebar-left-toggle :!Cs]           ; Toggle sidebar
            [:switch-account :!COright_arrow]     ; Switch profile
            [:switch-account-esc :!COright_arrow] ; Switch profile (esc)
            [:!Cp :!Cl]                           ; CMD+P shows url menu
@@ -137,7 +138,7 @@
 
   {:des   "[Orion] Shortcuts"
    :rules [:Orion
-           [:sidebar-primary-toggle :!TCs] ; Toggle sidebar
+           [:sidebar-left-toggle :!TCs]    ; Toggle sidebar
            [:next-workspace :!STCc]        ; Next profile
            [:prev-workspace :!STCp]]}      ; Previous profile
 
@@ -147,7 +148,7 @@
 
   {:des   "[Claude] Shortcuts"
    :rules [:Claude
-           [:sidebar-primary-toggle :!Cb]                   ; Toggle sidebar
+           [:sidebar-left-toggle :!Cb]                      ; Toggle sidebar
            [:!C3 :!Cperiod]                                 ; cmd+3 as cmd+.
            [:!C4 :!CSb]                                     ; cmd+4 as cmd+shift+b
            [:!Tm :!CSi]                                     ; ctrl+m as cmd+shift+i
@@ -156,21 +157,22 @@
 
   {:des   "[Atlas] Shortcuts"
    :rules [:Atlas
-           [:sidebar-primary-toggle :!COt]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!COt]]}    ; Toggle sidebar
 
   {:des   "[ChatGPT] Shortcuts"
    :rules [:ChatGPT
-           [:sidebar-primary-toggle :!Cb]   ; Toggle sidebar
+           [:sidebar-left-toggle :!Cb]      ; Toggle sidebar
+           [:sidebar-right-toggle :!CSb]    ; Toggle right sidebar
            [:!C4 :!CSb]]}                   ; cmd+4 as cmd+shift+b
 
 
   {:des   "[Notes] Shortcuts"
    :rules [:Notes
-           [:sidebar-primary-toggle :!CTs]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!CTs]]}    ; Toggle sidebar
 
   {:des   "[Rex] Shortcuts"
    :rules [:Rex
-           [:sidebar-primary-toggle :!Cslash]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!Cslash]]}    ; Toggle sidebar
 
   {:des   "[Chrome] Shortcuts"
    :rules [:Chrome
@@ -182,7 +184,7 @@
 
   {:des   "[Safari] Shortcuts"
    :rules [:Safari
-           [:sidebar-primary-toggle :!CSl]                                          ; Toggle sidebar
+           [:sidebar-left-toggle :!CSl]                                             ; Toggle sidebar
            [:switch-account "$HOME/.dotfiles/scripts/system/sdot safari switch_profile"]       ; Switch profile
            [:switch-account-esc "$HOME/.dotfiles/scripts/system/sdot safari switch_profile"]]} ; Switch profile (esc)
 
@@ -196,7 +198,7 @@
    :rules [:Finder
            [:create-folder :!CSn]            ; Create folder
            [:show-recent-files :!COSf]       ; Show recent files and folders (Raycast)
-           [:sidebar-primary-toggle :!CTs]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!CTs]]}    ; Toggle sidebar
 
   {:des   "[GuitarPro] Shortcuts"
    :rules [:GuitarPro
@@ -222,7 +224,7 @@
   {:des   "[Notion] Shortcuts"
    :rules [:Notion
            [:show-recent-files :!Cp]              ; Show recent pages
-           [:sidebar-primary-toggle :!Cbackslash] ; Toggle sidebar
+           [:sidebar-left-toggle :!Cbackslash]    ; Toggle sidebar
            [:copy-current-url :!Cl]               ; Copy current url
            [:selection-extend :!Sup_arrow]        ; Extend selection
            [:selection-shrink :!Sdown_arrow]      ; Shrink selection
@@ -232,22 +234,22 @@
 
   {:des   "[Search] Shortcuts"
    :rules [:Search
-           [:sidebar-primary-toggle :!Cs]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!Cs]]}    ; Toggle sidebar
 
   {:des   "[Raycast] Shortcuts"
    :rules [:Raycast
-           [:sidebar-primary-toggle :!CSs] ; Toggle sidebar
+           [:sidebar-left-toggle :!CSs]    ; Toggle sidebar
            [:!Cq :!Cw]                     ; Quit AI with cmd+q
            [:!Ct :!Cn]]}                   ; cmd+t as cmd+n
 
   {:des   "[Reminders] Shortcuts"
    :rules [:Reminders
-           [:sidebar-primary-toggle :!COs]]} ; Toggle sidebar
+           [:sidebar-left-toggle :!COs]]}    ; Toggle sidebar
 
   {:des   "[PersonalNotion] Shortcuts"
    :rules [:PersonalNotion
            [:show-recent-files :!Cp]              ; Show recent pages
-           [:sidebar-primary-toggle :!Cbackslash] ; Toggle sidebar
+           [:sidebar-left-toggle :!Cbackslash]    ; Toggle sidebar
            [:!CSn :!Cn]]}                         ; Open new window
 
   {:des   "[Gather] Shortcuts"
@@ -260,8 +262,8 @@
            [:!TStab :!Cclose_bracket]                           ; Move forward in history
            [:!Cp :!Ck]                                          ; Navigate channels (cmd+p)
            [:!Ce :!Ck]                                          ; Navigate channels (cmd+e)
-           [:sidebar-primary-toggle :!CSd]                      ; Toggle primary sidebar
-           [:sidebar-secondary-toggle :!Cperiod]                ; Toggle secondary sidebar
+           [:sidebar-left-toggle :!CSd]                         ; Toggle left sidebar
+           [:sidebar-bottom-toggle :!Cperiod]                   ; Toggle bottom sidebar
            [:!O1 :!C1]                                          ; Workspace 1
            [:!O2 :!C2]                                          ; Workspace 2
            [:!O3 :!C3]                                          ; Workspace 3
