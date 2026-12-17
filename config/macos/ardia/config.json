@@ -18,9 +18,7 @@
     "commandBarPlacement": "centred",
     "commandBarStart": {
       "openTabs": {
-        "hidePinned": true,
-        "hideTopApps": true,
-        "limit": 5
+        "limit": 0
       }
     },
     "littleArdiaSize": [
