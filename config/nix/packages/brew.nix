@@ -42,7 +42,6 @@
     "microsoft-teams"
     "notion"
     "obs"
-    "opencode-desktop"
     "orbstack"
     "quicklook-video"
     "raycast"
