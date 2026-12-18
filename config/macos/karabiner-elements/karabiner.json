@@ -777,6 +777,36 @@
           "type" : "basic"
         }, {
           "from" : {
+            "key_code" : "c",
+            "modifiers" : {
+              "mandatory" : [ "left_control" ]
+            }
+          },
+          "to" : [ {
+            "shell_command" : "$HOME/.dotfiles/scripts/system/sdot claude open_menu context"
+          } ],
+          "conditions" : [ {
+            "type" : "frontmost_application_if",
+            "bundle_identifiers" : [ "com.anthropic.claudefordesktop" ]
+          } ],
+          "type" : "basic"
+        }, {
+          "from" : {
+            "key_code" : "u",
+            "modifiers" : {
+              "mandatory" : [ "left_control" ]
+            }
+          },
+          "to" : [ {
+            "shell_command" : "$HOME/.dotfiles/scripts/system/sdot claude open_menu usage"
+          } ],
+          "conditions" : [ {
+            "type" : "frontmost_application_if",
+            "bundle_identifiers" : [ "com.anthropic.claudefordesktop" ]
+          } ],
+          "type" : "basic"
+        }, {
+          "from" : {
             "key_code" : "t",
             "modifiers" : {
               "mandatory" : [ "left_command", "left_control", "left_option", "left_shift" ]

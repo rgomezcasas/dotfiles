@@ -153,6 +153,8 @@
            [:!C4 :!CSb]                                     ; cmd+4 as cmd+shift+b
            [:!Tm :!CSi]                                     ; ctrl+m as cmd+shift+i
            [:!Te :!CSe]                                     ; ctrl+e as cmd+shift+e
+           [:!Tc "$HOME/.dotfiles/scripts/system/sdot claude open_menu context"] ; ctrl+c opens context menu
+           [:!Tu "$HOME/.dotfiles/scripts/system/sdot claude open_menu usage"]   ; ctrl+u opens usage menu
            [:!TOCSt :!Tgrave_accent_and_tilde]]}            ; hyper+t as ctrl+`
 
   {:des   "[Atlas] Shortcuts"

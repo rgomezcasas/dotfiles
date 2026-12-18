@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+source "$DOTLY_PATH/scripts/core/_main.sh"
+
+##? Open a menu of the focused Claude Desktop window through the accessibility API
+#?? 1.0.0
+##?
+##? Usage:
+##?   open_menu context
+##?   open_menu usage
+docs::parse "$@"
+
+source_file="$DOTFILES_PATH/config/macos/claude-desktop/press_popup_button.swift"
+binary_file="$HOME/Library/Caches/com.user.claude_desktop/press_popup_button"
+
+case "${1:-}" in
+"context") title_prefix="Context " ;;
+"usage") title_prefix="Usage: " ;;
+*)
+	echo "Unknown menu '${1:-}'. Use context or usage" >&2
+	exit 1
+	;;
+esac
+
+if [[ ! -x $binary_file || $source_file -nt $binary_file ]]; then
+	mkdir -p "$(dirname "$binary_file")"
+	swiftc -O "$source_file" -o "$binary_file"
+fi
+
+exec "$binary_file" "$title_prefix"
